@@ -1,0 +1,194 @@
+{% comment %}
+  Siluet Product Hero — Stars, Title, Price, Bullets.
+  Zero theme editor dependency.
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<div class="slt-ph">
+
+  <div class="slt-ph__meta">
+    <div class="slt-ph__stars">
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+    </div>
+    <span class="slt-ph__review-count">(132)</span>
+  </div>
+
+  <h2 class="slt-ph__title">Elevé Reformer</h2>
+
+  <div class="slt-ph__pricing">
+    <span class="slt-ph__price-compare">$3,000.00</span>
+    <span class="slt-ph__price-current">$2,249.00</span>
+    <span class="slt-ph__badge">$751 off</span>
+  </div>
+
+  <ul class="slt-ph__bullets">
+
+    <li class="slt-ph__bullet">
+      <span class="slt-ph__bullet-icon">
+        <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="9" stroke="#b8845a" stroke-width="1.5"/>
+          <path d="M7 11l3 3 5-5" stroke="#b8845a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="slt-ph__bullet-text">Studio-Grade Quality</span>
+    </li>
+
+    <li class="slt-ph__bullet">
+      <span class="slt-ph__bullet-icon">
+        <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 3a8 8 0 1 0 5.66 13.66" stroke="#b8845a" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M11 3V7M15 4.5l-1.5 2.5" stroke="#b8845a" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M8 11l2.5 2.5L15 8" stroke="#b8845a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="slt-ph__bullet-text">60 Day Money Back Guarantee</span>
+    </li>
+
+    <li class="slt-ph__bullet">
+      <span class="slt-ph__bullet-icon">
+        <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="9" width="14" height="8" rx="1.5" stroke="#b8845a" stroke-width="1.5"/>
+          <path d="M16 12h3l2 2v3h-5V12z" stroke="#b8845a" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="6" cy="18.5" r="1.5" stroke="#b8845a" stroke-width="1.3"/>
+          <circle cx="17" cy="18.5" r="1.5" stroke="#b8845a" stroke-width="1.3"/>
+          <path d="M2 12h6" stroke="#b8845a" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="slt-ph__bullet-text">Free US Shipping <span class="slt-ph__bullet-muted">($300 Value)</span></span>
+    </li>
+
+  </ul>
+
+</div>
+
+<style>
+  .slt-ph {
+    background: #ffffff;
+    padding: 0;
+    margin: 0;
+  }
+
+  .slt-ph *, .slt-ph *::before, .slt-ph *::after { box-sizing: border-box; }
+
+  /* ── STARS ── */
+  .slt-ph__meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+
+  .slt-ph__stars { display: flex; gap: 2px; }
+
+  .slt-ph__star {
+    width: 14px;
+    height: 14px;
+    fill: #f5a623;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .slt-ph__review-count {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    color: #777;
+    font-weight: 400;
+  }
+
+  /* ── TITLE ── */
+  .slt-ph__title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #0f0f0f;
+    margin: 0 0 10px 0;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── PRICING ── */
+  .slt-ph__pricing {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .slt-ph__price-compare {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #aaa;
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+
+  .slt-ph__price-current {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    color: #0f0f0f;
+    font-weight: 600;
+  }
+
+  .slt-ph__badge {
+    background: #b8845a;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* ── BULLETS ── */
+  .slt-ph__bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .slt-ph__bullet {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .slt-ph__bullet-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slt-ph__bullet-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  .slt-ph__bullet-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1a1a1a;
+    line-height: 1.3;
+  }
+
+  .slt-ph__bullet-muted {
+    color: #999;
+    font-weight: 400;
+  }
+</style>

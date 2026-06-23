@@ -1,0 +1,113 @@
+{% comment %}
+  Siluet Product Hero — Stars, Title, Price only.
+  Zero theme editor dependency.
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+<div class="slt-ph">
+
+  <div class="slt-ph__meta">
+    <div class="slt-ph__stars">
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+    </div>
+    <span class="slt-ph__review-count">(132)</span>
+  </div>
+
+  <h2 class="slt-ph__title">Elevé Reformer</h2>
+
+  <div class="slt-ph__pricing">
+    <span class="slt-ph__price-compare">$3,000.00</span>
+    <span class="slt-ph__price-current">$2,249.00</span>
+    <span class="slt-ph__badge">$751 off</span>
+  </div>
+
+</div>
+
+<style>
+  .slt-ph {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: #ffffff;
+    padding: 0;
+    margin: 0;
+  }
+
+  .slt-ph *, .slt-ph *::before, .slt-ph *::after { box-sizing: border-box; }
+
+  .slt-ph__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .slt-ph__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .slt-ph__star {
+    width: 15px;
+    height: 15px;
+    fill: #f5a623;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .slt-ph__review-count {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 13px;
+    color: #666;
+    font-weight: 400;
+  }
+
+  .slt-ph__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #111111;
+    margin: 0 0 8px 0;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .slt-ph__pricing {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .slt-ph__price-compare {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 15px;
+    color: #999;
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+
+  .slt-ph__price-current {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    color: #111111;
+    font-weight: 700;
+  }
+
+  .slt-ph__badge {
+    background: #b8845a;
+    color: #ffffff;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+</style>

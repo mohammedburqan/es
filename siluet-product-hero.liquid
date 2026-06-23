@@ -1,0 +1,304 @@
+{% comment %}
+  Siluet Product Hero — Custom Liquid
+  Matches reference screenshots exactly.
+  Zero theme editor dependency. Safe to paste anywhere.
+  Update `product_url` and image src tags with your own CDN links after upload.
+{% endcomment %}
+
+{% assign product_url = "/products/pro-reformer" %}
+
+<div class="slt-ph">
+
+  {% comment %} ── STARS + REVIEW COUNT ── {% endcomment %}
+  <div class="slt-ph__meta">
+    <div class="slt-ph__stars" aria-label="5 out of 5 stars">
+      <svg viewBox="0 0 20 20" class="slt-ph__star" fill="#f5a623"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star" fill="#f5a623"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star" fill="#f5a623"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star" fill="#f5a623"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+      <svg viewBox="0 0 20 20" class="slt-ph__star" fill="#f5a623"><path d="M10 1l2.4 6.6H19l-5.5 4 2.1 6.5L10 14.2 4.4 18.1l2.1-6.5L1 7.6h6.6z"/></svg>
+    </div>
+    <span class="slt-ph__review-count">(132)</span>
+  </div>
+
+  {% comment %} ── PRODUCT TITLE ── {% endcomment %}
+  <h2 class="slt-ph__title">Elevé Reformer</h2>
+
+  {% comment %} ── PRICING ── {% endcomment %}
+  <div class="slt-ph__pricing">
+    <span class="slt-ph__price-compare">$3,000.00</span>
+    <span class="slt-ph__price-current">$2,249.00</span>
+    <span class="slt-ph__badge">$751 off</span>
+  </div>
+
+  {% comment %} ── MAIN IMAGE WITH OVERLAY BADGE ── {% endcomment %}
+  <div class="slt-ph__image-wrap">
+    <div class="slt-ph__subtitle-overlay">
+      <p class="slt-ph__subtitle">The #1 Pilates Reformer<br>For Your Home</p>
+    </div>
+
+    <img
+      src="https://shopsiluet.com/cdn/shop/files/Group_26_1.jpg?v=1764140035&width=2000"
+      alt="Elevé Reformer"
+      class="slt-ph__img"
+      loading="eager"
+    />
+
+    {% comment %} Circular badge bottom right {% endcomment %}
+    <div class="slt-ph__circle-badge">
+      <div class="slt-ph__circle-inner">
+        <img
+          src="https://shopsiluet.com/cdn/shop/files/Studio_Pilates_For_Busy_Moms.jpg?v=1764138984&width=200"
+          alt="30 Day Guided Program"
+          class="slt-ph__circle-img"
+        />
+        <div class="slt-ph__circle-text-wrap">
+          <svg viewBox="0 0 120 120" class="slt-ph__circle-svg">
+            <path id="slt-top-arc" d="M 10,60 a 50,50 0 0,1 100,0" fill="none"/>
+            <path id="slt-bot-arc" d="M 10,60 a 50,50 0 0,0 100,0" fill="none"/>
+            <text font-family="'Helvetica Neue', sans-serif" font-size="11" font-weight="700" fill="#2c1a0e" letter-spacing="2">
+              <textPath href="#slt-top-arc" startOffset="50%" text-anchor="middle">30-DAY</textPath>
+            </text>
+            <text font-family="'Helvetica Neue', sans-serif" font-size="11" font-weight="700" fill="#2c1a0e" letter-spacing="2">
+              <textPath href="#slt-bot-arc" startOffset="50%" text-anchor="middle">GUIDED PROGRAM</textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} Guarantee bar bottom ── {% endcomment %}
+    <div class="slt-ph__guarantee-bar">
+      <span>60-Day Money Back Guarantee</span>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  /* =============================================
+     SILUET PRODUCT HERO — SCOPED STYLES
+     Prefix: slt-ph
+     No global overrides. Safe to paste anywhere.
+  ============================================= */
+
+  .slt-ph {
+    --slt-gold: #b8845a;
+    --slt-black: #111111;
+    --slt-white: #ffffff;
+    --slt-star: #f5a623;
+    --slt-font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --slt-font-serif: 'Georgia', 'Times New Roman', serif;
+    font-family: var(--slt-font-sans);
+    background: var(--slt-white);
+    padding: 20px 16px 0;
+    max-width: 480px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .slt-ph *, .slt-ph *::before, .slt-ph *::after { box-sizing: inherit; }
+
+  /* ── STARS ── */
+  .slt-ph__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .slt-ph__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .slt-ph__star {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  .slt-ph__review-count {
+    font-size: 13px;
+    color: #555;
+    font-weight: 400;
+  }
+
+  /* ── TITLE ── */
+  .slt-ph__title {
+    font-family: var(--slt-font-sans);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--slt-black);
+    margin: 0 0 10px 0;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  /* ── PRICING ── */
+  .slt-ph__pricing {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .slt-ph__price-compare {
+    font-size: 15px;
+    color: #999;
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+
+  .slt-ph__price-current {
+    font-size: 20px;
+    color: var(--slt-black);
+    font-weight: 700;
+  }
+
+  .slt-ph__badge {
+    background: var(--slt-gold);
+    color: var(--slt-white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* ── IMAGE WRAP ── */
+  .slt-ph__image-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .slt-ph__img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  /* ── SUBTITLE TOP OVERLAY ── */
+  .slt-ph__subtitle-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 18px 16px 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.55) 0%, transparent 100%);
+    text-align: center;
+  }
+
+  .slt-ph__subtitle {
+    font-family: var(--slt-font-serif);
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--slt-black);
+    margin: 0;
+    line-height: 1.4;
+    text-shadow: 0 1px 4px rgba(255,255,255,0.6);
+  }
+
+  /* ── CIRCULAR BADGE ── */
+  .slt-ph__circle-badge {
+    position: absolute;
+    bottom: 44px;
+    right: 14px;
+    z-index: 3;
+    width: 80px;
+    height: 80px;
+  }
+
+  .slt-ph__circle-inner {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.9);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  }
+
+  .slt-ph__circle-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+    filter: brightness(0.6);
+  }
+
+  .slt-ph__circle-text-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slt-ph__circle-svg {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* ── GUARANTEE BAR ── */
+  .slt-ph__guarantee-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(4px);
+    text-align: center;
+    padding: 10px 16px;
+    z-index: 2;
+  }
+
+  .slt-ph__guarantee-bar span {
+    color: var(--slt-white);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 480px) {
+    .slt-ph {
+      padding: 16px 12px 0;
+    }
+
+    .slt-ph__title {
+      font-size: 22px;
+    }
+
+    .slt-ph__subtitle {
+      font-size: 16px;
+    }
+
+    .slt-ph__circle-badge {
+      width: 70px;
+      height: 70px;
+      bottom: 40px;
+      right: 10px;
+    }
+
+    .slt-ph__circle-inner {
+      width: 70px;
+      height: 70px;
+    }
+
+    .slt-ph__circle-svg {
+      width: 70px;
+      height: 70px;
+    }
+  }
+</style>

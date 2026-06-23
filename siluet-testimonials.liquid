@@ -1,0 +1,517 @@
+{% comment %}
+  Siluet Testimonials — Custom Liquid
+  Scrollable review cards + click to open full lightbox.
+  Zero theme editor dependency. Safe to paste anywhere.
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+
+<section class="slt-rv">
+
+  <div class="slt-rv__header">
+    <div class="slt-rv__stars-summary">
+      <span class="slt-rv__star-icon">★★★★★</span>
+      <span class="slt-rv__score">4.9</span>
+      <span class="slt-rv__total">· 132 Reviews</span>
+    </div>
+  </div>
+
+  <div class="slt-rv__track-wrap">
+    <button class="slt-rv__arrow slt-rv__arrow--prev" aria-label="Previous" onclick="sltRvScroll(-1)">&#8249;</button>
+    <div class="slt-rv__track" id="sltRvTrack">
+
+      <div class="slt-rv__card" onclick="sltRvOpen(0)">
+        <img src="https://cdn.shopify.com/s/files/1/0656/5671/7373/files/SQZxEpJZxe_mid.jpg?v=1777102801" alt="Review photo" class="slt-rv__thumb" />
+        <div class="slt-rv__card-body">
+          <div class="slt-rv__card-top">
+            <span class="slt-rv__name">Samira J.</span>
+            <span class="slt-rv__stars">★★★★★</span>
+          </div>
+          <p class="slt-rv__quote">"Definitely the best $$$ I have EVER spent. It's paid for itself these past couple months and shows no sign of breakdown or wear."</p>
+        </div>
+      </div>
+
+      <div class="slt-rv__card" onclick="sltRvOpen(1)">
+        <img src="https://cdn.shopify.com/s/files/1/0656/5671/7373/files/2oXAo5oNXY_mid.jpg?v=1777102801" alt="Review photo" class="slt-rv__thumb" />
+        <div class="slt-rv__card-body">
+          <div class="slt-rv__card-top">
+            <span class="slt-rv__name">Mila S.</span>
+            <span class="slt-rv__stars">★★★★★</span>
+          </div>
+          <p class="slt-rv__quote">"READ BEFORE YOU BUY!! As a pilates instructor, this is probably the BEST reformer on the market. The build quality is UNMATCHED."</p>
+        </div>
+      </div>
+
+      <div class="slt-rv__card" onclick="sltRvOpen(2)">
+        <img src="https://cdn.shopify.com/s/files/1/0656/5671/7373/files/AS4n5CaBJe_mid.jpg?v=1777102802" alt="Review photo" class="slt-rv__thumb" />
+        <div class="slt-rv__card-body">
+          <div class="slt-rv__card-top">
+            <span class="slt-rv__name">Melissa J.</span>
+            <span class="slt-rv__stars">★★★★★</span>
+          </div>
+          <p class="slt-rv__quote">"Just the reformer, a ball/ring, and 20 minutes to breathe and move. Makes me excited to show up for myself again."</p>
+        </div>
+      </div>
+
+      <div class="slt-rv__card" onclick="sltRvOpen(3)">
+        <img src="https://cdn.shopify.com/s/files/1/0656/5671/7373/files/gqRrg8sZE_mid.jpg?v=1777102802" alt="Review photo" class="slt-rv__thumb" />
+        <div class="slt-rv__card-body">
+          <div class="slt-rv__card-top">
+            <span class="slt-rv__name">Taylor R.</span>
+            <span class="slt-rv__stars">★★★★★</span>
+          </div>
+          <p class="slt-rv__quote">"I was skeptical at first but this reformer completely changed my home workout routine. Studio quality at home — nothing compares."</p>
+        </div>
+      </div>
+
+      <div class="slt-rv__card" onclick="sltRvOpen(4)">
+        <img src="https://cdn.shopify.com/s/files/1/0656/5671/7373/files/gdTgusl2Wc_mid.jpg?v=1777102803" alt="Review photo" class="slt-rv__thumb" />
+        <div class="slt-rv__card-body">
+          <div class="slt-rv__card-top">
+            <span class="slt-rv__name">Jordan K.</span>
+            <span class="slt-rv__stars">★★★★★</span>
+          </div>
+          <p class="slt-rv__quote">"Worth every single penny. My body has completely transformed in 8 weeks. I tell every mom I know about Siluet."</p>
+        </div>
+      </div>
+
+    </div>
+    <button class="slt-rv__arrow slt-rv__arrow--next" aria-label="Next" onclick="sltRvScroll(1)">&#8250;</button>
+  </div>
+
+</section>
+
+{% comment %} ── LIGHTBOX MODAL ── {% endcomment %}
+<div class="slt-rv__modal" id="sltRvModal" onclick="sltRvClose(event)">
+  <div class="slt-rv__modal-inner">
+    <button class="slt-rv__modal-close" onclick="sltRvClose()">&#10005;</button>
+
+    <div class="slt-rv__modal-img-wrap">
+      <button class="slt-rv__modal-nav slt-rv__modal-nav--prev" onclick="sltRvModalNav(-1, event)">&#8249;</button>
+      <img id="sltRvModalImg" src="" alt="" class="slt-rv__modal-img" />
+      <button class="slt-rv__modal-nav slt-rv__modal-nav--next" onclick="sltRvModalNav(1, event)">&#8250;</button>
+    </div>
+
+    <div class="slt-rv__modal-content">
+      <div class="slt-rv__modal-meta">
+        <span id="sltRvModalName" class="slt-rv__modal-name"></span>
+        <div class="slt-rv__modal-verified">
+          <svg viewBox="0 0 20 20" fill="#111" width="14" height="14"><path d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm-1 14.5l-4-4 1.41-1.41L9 11.67l6.59-6.58L17 6.5l-8 8z"/></svg>
+          <span>Verified</span>
+        </div>
+        <span id="sltRvModalDate" class="slt-rv__modal-date"></span>
+      </div>
+      <div class="slt-rv__modal-stars">★★★★★</div>
+      <p id="sltRvModalQuote" class="slt-rv__modal-quote"></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .slt-rv {
+    --gold: #b8845a;
+    --black: #111111;
+    --white: #ffffff;
+    --gray: #f7f4f0;
+    --border: #e8e2da;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--white);
+    padding: 32px 0 24px;
+  }
+
+  .slt-rv *, .slt-rv *::before, .slt-rv *::after { box-sizing: border-box; }
+
+  /* ── HEADER ── */
+  .slt-rv__header {
+    padding: 0 20px 16px;
+  }
+
+  .slt-rv__stars-summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .slt-rv__star-icon {
+    color: #f5a623;
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .slt-rv__score {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .slt-rv__total {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: #888;
+  }
+
+  /* ── TRACK WRAPPER ── */
+  .slt-rv__track-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .slt-rv__track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 4px 20px 16px;
+    flex: 1;
+  }
+
+  .slt-rv__track::-webkit-scrollbar { display: none; }
+
+  /* ── ARROW BUTTONS ── */
+  .slt-rv__arrow {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--black);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: background 0.2s;
+    padding: 0;
+  }
+
+  .slt-rv__arrow:hover { background: var(--gray); }
+  .slt-rv__arrow--prev { left: 4px; }
+  .slt-rv__arrow--next { right: 4px; }
+
+  /* ── CARD ── */
+  .slt-rv__card {
+    flex-shrink: 0;
+    width: 280px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--white);
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .slt-rv__card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+    transform: translateY(-2px);
+  }
+
+  .slt-rv__thumb {
+    width: 86px;
+    min-width: 86px;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .slt-rv__card-body {
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .slt-rv__card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .slt-rv__name {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .slt-rv__stars {
+    color: #f5a623;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .slt-rv__quote {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    line-height: 1.5;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── MODAL ── */
+  .slt-rv__modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .slt-rv__modal.slt-rv__modal--open {
+    display: flex;
+  }
+
+  .slt-rv__modal-inner {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    max-height: 90vh;
+  }
+
+  .slt-rv__modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: var(--white);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .slt-rv__modal-img-wrap {
+    position: relative;
+    width: 46%;
+    min-width: 46%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .slt-rv__modal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    max-height: 90vh;
+  }
+
+  .slt-rv__modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: var(--white);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: background 0.2s;
+    line-height: 1;
+    padding: 0;
+  }
+
+  .slt-rv__modal-nav:hover { background: rgba(255,255,255,0.4); }
+  .slt-rv__modal-nav--prev { left: 8px; }
+  .slt-rv__modal-nav--next { right: 8px; }
+
+  .slt-rv__modal-content {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .slt-rv__modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .slt-rv__modal-name {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .slt-rv__modal-verified {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--black);
+  }
+
+  .slt-rv__modal-date {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: #999;
+    margin-left: auto;
+  }
+
+  .slt-rv__modal-stars {
+    color: #f5a623;
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+
+  .slt-rv__modal-quote {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-style: italic;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .slt-rv__modal-inner {
+      flex-direction: column;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .slt-rv__modal-img-wrap {
+      width: 100%;
+      min-width: unset;
+      height: 260px;
+    }
+
+    .slt-rv__modal-content {
+      padding: 20px 16px;
+    }
+
+    .slt-rv__card {
+      width: 240px;
+    }
+  }
+</style>
+
+<script>
+  var sltReviews = [
+    {
+      name: "Samira J.",
+      date: "3/12/2025",
+      img: "https://cdn.shopify.com/s/files/1/0656/5671/7373/files/SQZxEpJZxe_mid.jpg?v=1777102801",
+      quote: "Definitely the best $$$ I have EVER spent. It's paid for itself these past couple months and shows no sign of breakdown or wear. Not an eyesore like some other ones I have seen."
+    },
+    {
+      name: "Mila S.",
+      date: "4/17/2025",
+      img: "https://cdn.shopify.com/s/files/1/0656/5671/7373/files/2oXAo5oNXY_mid.jpg?v=1777102801",
+      quote: "READ BEFORE YOU BUY!! As a pilates instructor, this is probably the BEST reformer on the market. The build quality is UNMATCHED. and Siluet has the best customer service ever."
+    },
+    {
+      name: "Melissa J.",
+      date: "5/26/2025",
+      img: "https://cdn.shopify.com/s/files/1/0656/5671/7373/files/AS4n5CaBJe_mid.jpg?v=1777102802",
+      quote: "Just the reformer, a ball/ring, and 20 minutes to breathe and move. I love how everything fits together and actually makes me excited to show up for myself again."
+    },
+    {
+      name: "Taylor R.",
+      date: "2/8/2025",
+      img: "https://cdn.shopify.com/s/files/1/0656/5671/7373/files/gqRrg8sZE_mid.jpg?v=1777102802",
+      quote: "I was skeptical at first but this reformer completely changed my home workout routine. Studio quality at home — nothing compares. My instructor was shocked when I told her I was training at home."
+    },
+    {
+      name: "Jordan K.",
+      date: "1/30/2025",
+      img: "https://cdn.shopify.com/s/files/1/0656/5671/7373/files/gdTgusl2Wc_mid.jpg?v=1777102803",
+      quote: "Worth every single penny. My body has completely transformed in 8 weeks. I tell every mom I know about Siluet. The folding mechanism is genius — I live in a small apartment and it disappears when I'm done."
+    }
+  ];
+
+  var sltCurrent = 0;
+
+  function sltRvScroll(dir) {
+    var track = document.getElementById('sltRvTrack');
+    track.scrollBy({ left: dir * 300, behavior: 'smooth' });
+  }
+
+  function sltRvOpen(idx) {
+    sltCurrent = idx;
+    sltRvRender();
+    document.getElementById('sltRvModal').classList.add('slt-rv__modal--open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function sltRvClose(e) {
+    if (!e || e.target === document.getElementById('sltRvModal') || e.currentTarget.classList.contains('slt-rv__modal-close')) {
+      document.getElementById('sltRvModal').classList.remove('slt-rv__modal--open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function sltRvModalNav(dir, e) {
+    e.stopPropagation();
+    sltCurrent = (sltCurrent + dir + sltReviews.length) % sltReviews.length;
+    sltRvRender();
+  }
+
+  function sltRvRender() {
+    var r = sltReviews[sltCurrent];
+    document.getElementById('sltRvModalImg').src = r.img;
+    document.getElementById('sltRvModalName').textContent = r.name;
+    document.getElementById('sltRvModalDate').textContent = r.date;
+    document.getElementById('sltRvModalQuote').textContent = r.quote;
+  }
+
+  document.addEventListener('keydown', function(e) {
+    var modal = document.getElementById('sltRvModal');
+    if (!modal.classList.contains('slt-rv__modal--open')) return;
+    if (e.key === 'Escape') sltRvClose({ target: modal });
+    if (e.key === 'ArrowRight') { sltCurrent = (sltCurrent + 1) % sltReviews.length; sltRvRender(); }
+    if (e.key === 'ArrowLeft') { sltCurrent = (sltCurrent - 1 + sltReviews.length) % sltReviews.length; sltRvRender(); }
+  });
+</script>

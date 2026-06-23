@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude plugin *)",
+      "Bash(where claude *)",
+      "Read(//c/Users/info/.claude/**)",
+      "PowerShell(Get-Command claude -ErrorAction SilentlyContinue)",
+      "Bash(/c/Users/info/AppData/Roaming/Claude/claude-code/2.1.121/claude.exe plugin *)",
+      "Bash(shopify store *)",
+      "mcp__mcp-registry__search_mcp_registry",
+      "Bash(npm --version)",
+      "Bash(xargs grep *)",
+      "Bash(docker --version)",
+      "PowerShell(Get-ChildItem \"C:\\\\Program Files\\\\nodejs\\\\\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem \"$env:APPDATA\\\\nvm\" -ErrorAction SilentlyContinue | Select-Object Name)",
+      "WebFetch(domain:honexcompany.com)",
+      "mcp__0c009759-54c6-4685-86e0-8d04003c3ffe__get-shop-info",
+      "mcp__0c009759-54c6-4685-86e0-8d04003c3ffe__graphql_query",
+      "mcp__0c009759-54c6-4685-86e0-8d04003c3ffe__graphql_schema",
+      "mcp__0c009759-54c6-4685-86e0-8d04003c3ffe__validate_graphql_codeblocks",
+      "mcp__0c009759-54c6-4685-86e0-8d04003c3ffe__graphql_mutation",
+      "mcp__47266501-b8e9-4824-863b-97c89277ce4e__list_workspaces",
+      "mcp__47266501-b8e9-4824-863b-97c89277ce4e__models_explore",
+      "mcp__47266501-b8e9-4824-863b-97c89277ce4e__select_workspace",
+      "mcp__47266501-b8e9-4824-863b-97c89277ce4e__generate_image",
+      "mcp__47266501-b8e9-4824-863b-97c89277ce4e__job_display",
+      "PowerShell($content = Get-Content \"C:\\\\Users\\\\info\\\\.claude\\\\projects\\\\C--Users-info-OneDrive-Desktop-siluet\\\\4a81353a-7ff9-4e64-a6dd-08da236b7707\\\\tool-results\\\\mcp-0c009759-54c6-4685-86e0-8d04003c3ffe-graphql_query-1782145663549.txt\" -Raw; $idx = $content.IndexOf\\('themeFilesUpsert'\\); $content.Substring\\($idx, 500\\))",
+      "mcp__47266501-b8e9-4824-863b-97c89277ce4e__generate_video",
+      "mcp__47266501-b8e9-4824-863b-97c89277ce4e__show_generations",
+      "Bash(npm install *)",
+      "PowerShell(Get-ChildItem \"$env:APPDATA\\\\npm\\\\node_modules\\\\@higgsfield\" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName)",
+      "Bash(higgsfield --version)",
+      "Bash(hf --version)",
+      "mcp__47266501-b8e9-4824-863b-97c89277ce4e__media_import_url",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__47266501-b8e9-4824-863b-97c89277ce4e__media_upload_widget",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
